@@ -49,11 +49,14 @@ command -v git >/dev/null || { echo "git is required" >&2; exit 1; }
 
 echo "claude-style-kit: $KIT"
 [ "$DRY" = 1 ] && echo "(dry run — nothing changes; the lines below are what a real run would do)"
-run mkdir -p "$CLAUDE_DIR/skills" "$CLAUDE_DIR/hooks"
+run mkdir -p "$CLAUDE_DIR/skills" "$CLAUDE_DIR/hooks" "$CLAUDE_DIR/agents"
 run chmod +x "$KIT/hooks/superpowers-session-start" "$KIT/hooks/block-ai-attribution.sh"
 
-echo "1. coding-style skill"
-link "$KIT/skills/coding-style" "$CLAUDE_DIR/skills/coding-style"
+echo "1. kit skills"
+for skill in "$KIT"/skills/*/; do
+    skill="${skill%/}"
+    link "$skill" "$CLAUDE_DIR/skills/$(basename "$skill")"
+done
 
 echo "2. hooks"
 for f in superpowers-session-start superpowers-house-rules.md block-ai-attribution.sh; do
@@ -162,5 +165,10 @@ else:
     save(sp, json.dumps(settings, indent=2) + "\n")
     say("updated", str(sp))
 PY
+
+echo "5. /fix-issue subagents"
+for agent in "$KIT"/agents/*.md; do
+    link "$agent" "$CLAUDE_DIR/agents/$(basename "$agent")"
+done
 
 echo "Done. Restart Claude Code (or run /clear) so the new rules and hooks load."

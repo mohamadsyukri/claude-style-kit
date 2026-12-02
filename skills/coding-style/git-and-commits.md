@@ -4,7 +4,8 @@
 - Read-only git freely: `status`, `diff`, `log`, `fetch` to compare. Stage explicit paths when the
   work is done. Everything else — commit, push, pull, merge, rebase, reset, stash drop, force — only
   when I ask in that message. Commit and push are separate approvals, and approval to push my branch
-  doesn't cover merging into a release branch.
+  doesn't cover merging into a release branch. The one built-in exception: a commit or push I ask
+  for includes the base-branch pull in "Sync before commit and push" below.
 - If you committed without asking, offer `git reset --soft HEAD~1`.
 
 ## Before staging
@@ -64,3 +65,17 @@ When in doubt, read my own recent commits (`git log --author=<me> -n 20`), not t
 - Before a push, list what rides along (`git rev-list --left-right --count HEAD...origin/<base>`)
   and check every file is in scope. Run the full suite before merging into a release branch.
 - If the repo has a push script or PR flow, its CLAUDE.md says how — use that.
+
+## Sync before commit and push
+Routine for every commit or push I ask for, so the merge into `<base>` (the branch my personal
+branch merges into — `dev` in MyProjek) stays conflict-free:
+1. **Commit:** `git fetch origin <base>`, then `git pull --no-rebase origin <base>` *before staging
+   anything*. Git aborts a merge while anything is staged (even an unrelated file), so the pull
+   must come first. Then stage explicit paths and commit.
+2. **Push:** if `origin/<base>` moved since that commit, pull again — the index is clean right
+   after a commit, so it goes through. If the pull brought in commits, re-run the affected tests.
+   Then push the repo's way.
+3. **Refused or conflicted:** if git refuses (local edits in files the pull changes) or a conflict
+   appears, stop, list the files and propose a resolution, then wait. Never stash, rebase,
+   `checkout --ours/--theirs` or resolve on my behalf.
+4. Only the main session pulls; subagents never do. No pull outside this routine.

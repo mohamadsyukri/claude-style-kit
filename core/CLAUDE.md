@@ -27,9 +27,12 @@ writing a migration, seeder or test, or writing a commit message.
 
 ## Hard limits
 - **Git:** never commit or push on your own initiative — "done" means staged, with the proposed
-  message shown. Commit and push are separate approvals. Never pull, rebase, force-push,
-  `reset --hard`, `git clean` or drop a stash yourself (`git fetch` to compare is fine). Stage
-  explicit paths only — never `git add .`, `-A` or `commit -a`. Never stage `package-lock.json`.
+  message shown. Commit and push are separate approvals. When I ask you to commit or push, first
+  `git pull --no-rebase origin <base>` (the branch my personal branch merges into — `dev` in
+  MyProjek) so that merge stays conflict-free; if git refuses or a conflict appears, stop and show
+  me. Otherwise never pull, rebase, force-push, `reset --hard`, `git clean` or drop a stash
+  yourself (`git fetch` to compare is fine). Stage explicit paths only — never `git add .`, `-A`
+  or `commit -a`. Never stage `package-lock.json`.
   No `Co-Authored-By` or "Generated with" lines in commits or PRs — none at all.
 - **Databases:** never run migrations, seeders, `migrate:fresh`/`refresh`, `db:wipe`, plain
   `db:seed` or anything destructive yourself, and never write to a remote DB. For live data, hand me

@@ -10,6 +10,7 @@ starts with it. Project-specific knowledge stays in each project's own `CLAUDE.m
 | House rules | `hooks/superpowers-house-rules.md` | symlink in `~/.claude/hooks/`, injected at session start | every session |
 | No AI attribution | `hooks/block-ai-attribution.sh` + `attribution` setting | symlink + `~/.claude/settings.json` | every commit/PR |
 | Superpowers skills | cloned from `obra/superpowers` (pinned) | symlinks in `~/.claude/skills/` | when relevant |
+| Fix-issue pipeline | `skills/fix-issue/` + the 8 stage agents in `agents/` | symlinks `~/.claude/skills/fix-issue` and `~/.claude/agents/<name>.md` | when I type `/fix-issue` |
 
 Because everything is linked or imported, not copied, editing a file here changes Claude's behaviour
 on the next session — no reinstall.

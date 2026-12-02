@@ -1,23 +1,30 @@
 # Build & verify
 
 ## Order of work
+My routine for every issue. Step 4 ends in a wait for go; step 9 happens only on my word.
 1. Check memory and notes for the module, files or issue.
-2. Investigate read-only; reproduce the problem.
-3. Plan: issue / cause / fix (+ alternatives) / how it will be checked, plus the footprint. Wait.
-4. Before changing a symbol, find all its callers (the repo's code-graph tool if it has one, else
+2. **Find the problem:** investigate read-only and reproduce it.
+3. **Find the cause:** prove it — file:line, command output, the query that shows it.
+4. **Find the solution:** plan the issue / cause / fix (+ alternatives) / how it will be checked,
+   plus the footprint. Wait for go.
+5. Before changing a symbol, find all its callers (the repo's code-graph tool if it has one, else
    grep). Treat an empty caller list as "unknown", not "unused".
-5. Edit: read the file first; edit rather than rewrite; match the file's existing style.
-6. Verify with the ladder below and quote the output.
-7. Format only the files you touched.
+6. **Fix:** read the file first; edit rather than rewrite; match the file's existing style.
+7. **Check** with the ladder below, in its order, and quote the output.
 8. Stage explicit paths, show the diff summary and the proposed commit message, then stop.
+9. **On my word:** commit → pull `origin <base>` → push → merge if the repo's flow does it
+   (git-and-commits.md, "Sync before commit and push").
 
-## Verification ladder — pick what matches the change, quote the output
-1. `php -l` on every PHP file touched.
-2. The covering test — write or extend one, and run just that file or filter.
-3. Drive the real page for controller, route, view or JS changes: log in as a non-admin persona,
-   navigate, submit, reload, read the values back; screenshot visual changes. Rendering catches
-   missing lang keys and deleted route names that unit tests miss.
-4. A query for data-shaped changes (counts before and after).
+## Verification ladder — in this order; skip only steps that don't apply; quote the output
+1. **Lint and format** the files you touched: `php -l` on every PHP file, then Pint (or the repo's
+   formatter) on those paths only. Formatting is hygiene, not proof.
+2. **The covering test file** — write or extend one, and run just that file or filter.
+3. **The e2e spec** for the screen (Playwright or the repo's runner), when the change is UI-facing
+   and the repo has e2e tests — that spec only, not the whole suite.
+4. **A query** for data-shaped changes (counts before and after).
+5. **Drive the browser last**, for controller, route, view or JS changes: log in as a non-admin
+   persona, navigate, submit, reload, read the values back; screenshot visual changes. Rendering
+   catches missing lang keys and deleted route names that unit tests miss.
 
 Then add a regression test for whatever the browser found, asserting the rendered markup rather than
 component state. Ask before running the full suite.

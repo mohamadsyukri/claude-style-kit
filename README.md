@@ -14,6 +14,27 @@ starts with it. Project-specific knowledge stays in each project's own `CLAUDE.m
 Because everything is linked or imported, not copied, editing a file here changes Claude's behaviour
 on the next session — no reinstall.
 
+## My workflow
+
+Every issue goes through the same routine. Claude stops twice: before the fix (wait for go) and
+before every git write (commit and push are separate approvals).
+
+| Step | What happens | Rule lives in |
+|---|---|---|
+| 1. Find the problem | Investigate read-only and reproduce it. | `skills/coding-style/build-and-verify.md` |
+| 2. Find the reason | Prove the cause with file:line, command output or a query. | `skills/coding-style/build-and-verify.md` |
+| 3. Find the solution | Plan with alternatives, footprint and test plan — then **wait for go**. | `core/CLAUDE.md` |
+| 4. Fix | Smallest change inside the approved footprint. | `skills/coding-style/build-and-verify.md` |
+| 5. Test | Pint on the touched files → the covering test file → the e2e spec → drive the browser last. | `skills/coding-style/build-and-verify.md` |
+| 6. Hand over | Stage explicit paths, show the diff and the proposed commit message, stop. | `skills/coding-style/git-and-commits.md` |
+| 7. Commit | **On my word.** Commit, then `git pull --no-rebase origin <base>` (`dev` or `main`); re-test if new commits came in. | `skills/coding-style/git-and-commits.md` |
+| 8. Push and merge | **On my word.** Push the repo's way; the merge into `<base>` happens only when the repo's flow does it (a push script or auto-PR). | `skills/coding-style/git-and-commits.md` |
+
+The pull comes after the commit, not before: git refuses to merge while anything is staged, and
+step 6 leaves the work staged.
+
+`/fix-issue <issue>` runs steps 1–6 through eight subagents and stops at the same two waits.
+
 ## Install on a new machine
 
     git clone https://github.com/mohamadsyukri/claude-style-kit.git ~/claude-style-kit

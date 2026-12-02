@@ -36,7 +36,8 @@ for new code and new projects; it is not a licence to restyle old code.
 4. Fail loud: no silent skips, no fabricated fallbacks, no dummy data.
 5. Look rows up by name or code, never by a hard-coded auto-increment id.
 6. Migrations are schema only, one change per file; data goes in idempotent seeders.
-7. Verify by running: `php -l` → the covering test → drive the real page → query the data.
+7. Verify in order: `php -l` + Pint on touched files → the covering test file → the e2e spec →
+   query the data → drive the browser last.
 8. Format only the files you created or changed; no reformatting leaks into a commit.
 9. One coherent issue per commit, tests included; subject `Area (Sub): what the user now sees`.
 10. Commit body: source → cause with numbers → per-class changes → not done → verified.

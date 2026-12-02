@@ -5,7 +5,8 @@
   work is done. Everything else — commit, push, pull, merge, rebase, reset, stash drop, force — only
   when I ask in that message. Commit and push are separate approvals, and approval to push my branch
   doesn't cover merging into a release branch. The one built-in exception: a commit or push I ask
-  for includes the base-branch pull in "Sync before commit and push" below.
+  for includes the base-branch pull and the repo's own merge flow in "Sync before commit and push"
+  below.
 - If you committed without asking, offer `git reset --soft HEAD~1`.
 
 ## Before staging
@@ -68,14 +69,17 @@ When in doubt, read my own recent commits (`git log --author=<me> -n 20`), not t
 
 ## Sync before commit and push
 Routine for every commit or push I ask for, so the merge into `<base>` (the branch my personal
-branch merges into — `dev` in MyProjek) stays conflict-free:
-1. **Commit:** `git fetch origin <base>`, then `git pull --no-rebase origin <base>` *before staging
-   anything*. Git aborts a merge while anything is staged (even an unrelated file), so the pull
-   must come first. Then stage explicit paths and commit.
-2. **Push:** if `origin/<base>` moved since that commit, pull again — the index is clean right
-   after a commit, so it goes through. If the pull brought in commits, re-run the affected tests.
-   Then push the repo's way.
-3. **Refused or conflicted:** if git refuses (local edits in files the pull changes) or a conflict
+branch merges into — `dev` in MyProjek, else usually `main`) stays conflict-free:
+1. **Commit:** commit the staged work, then `git fetch origin <base>` and
+   `git pull --no-rebase origin <base>`. The pull comes *after* the commit: git refuses a merge
+   while anything is staged (even an unrelated file), and finished work is handed over staged. If
+   the pull brought in commits, re-run the affected tests and say so.
+2. **Push:** if `origin/<base>` moved since that pull, pull again. List what rides along
+   (`git rev-list --left-right --count HEAD...origin/<base>`), then push the repo's way.
+3. **Merge:** if the repo's push flow merges into `<base>` for you (a push script or auto-PR named
+   in its CLAUDE.md), that runs as part of the push. If not, stop after the push and say a PR is
+   needed. Never promote past `<base>` (staging, training, prod) unless I ask.
+4. **Refused or conflicted:** if git refuses (local edits in files the pull changes) or a conflict
    appears, stop, list the files and propose a resolution, then wait. Never stash, rebase,
    `checkout --ours/--theirs` or resolve on my behalf.
-4. Only the main session pulls; subagents never do. No pull outside this routine.
+5. Only the main session pulls; subagents never do. No pull outside this routine.

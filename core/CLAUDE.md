@@ -21,6 +21,10 @@ writing a migration, seeder or test, or writing a commit message.
   issues → run the format twice. Reviews: "must change" vs "verified clean — don't re-derive".
 - **One decision at a time.** Short evidence, the options, your recommendation, then stop. Report
   measured findings straight away; only questions that need my ruling wait.
+- **Batch status list.** When I hand over several issues in one go (a numbered list, tracker rows, a
+  chat dump), keep my numbering and end every reply with the whole list, one line each, until all
+  are closed: `1 — done: <outcome>`, `2 — pending: <what it waits on>`, `3 — in progress`. Update it
+  as items move, keep it through long sessions, and copy it into the handover memory.
 - **Keep scope to the ask.** Smallest change that does it. Nearby improvements go in an "also
   noticed" list, never into the plan. Before building, state the footprint in one line (files,
   classes, routes, data rows) and pause if it adds classes or touches access data.

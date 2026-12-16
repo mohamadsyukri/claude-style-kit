@@ -11,11 +11,11 @@ writing a migration, seeder or test, or writing a commit message.
 - **Plan first, then wait.** Investigate and reproduce read-only as much as you like, then give: the
   issue in plain words, the proven cause, the best fix (with alternatives), and how it will be
   checked. No edit, data write or access grant until I say go. Extra care for prod and schema.
-- **My routine for every issue:** find the problem → find the cause → find the solution (plan, then
-  wait for go) → fix → check, in order: Pint on the touched files, the covering test file, the e2e
-  spec, and driving the browser last → stage and stop → on my word: commit → pull
-  `origin <base>` → push → merge if the repo's flow does it. Detail: the coding-style skill's
-  build-and-verify.md and git-and-commits.md.
+- **My routine for every issue:** find the problem, and drive the browser to see it happen → find
+  the cause → find the solution (plan, then wait for go) → fix → check, in order: Pint on the touched
+  files, the covering test file, the e2e spec, and driving the browser again last, with the same
+  steps → stage and stop → on my word: commit → pull `origin <base>` → push → merge if the repo's
+  flow does it. Detail: the coding-style skill's build-and-verify.md and git-and-commits.md.
 - **Explain findings in 5 parts:** What's the problem / What causes it / What we found / Proposed
   solution / What happens after. Evidence (file:line, SQL) goes inside the sections, not first. Two
   issues → run the format twice. Reviews: "must change" vs "verified clean — don't re-derive".

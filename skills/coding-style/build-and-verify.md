@@ -3,7 +3,8 @@
 ## Order of work
 My routine for every issue. Step 4 ends in a wait for go; step 9 happens only on my word.
 1. Check memory and notes for the module, files or issue.
-2. **Find the problem:** investigate read-only and reproduce it.
+2. **Find the problem:** investigate read-only and reproduce it — in the browser when it shows on a
+   screen (see "Browser before and after").
 3. **Find the cause:** prove it — file:line, command output, the query that shows it.
 4. **Find the solution:** plan the issue / cause / fix (+ alternatives) / how it will be checked,
    plus the footprint. Wait for go.
@@ -22,9 +23,10 @@ My routine for every issue. Step 4 ends in a wait for go; step 9 happens only on
 3. **The e2e spec** for the screen (Playwright or the repo's runner), when the change is UI-facing
    and the repo has e2e tests — that spec only, not the whole suite.
 4. **A query** for data-shaped changes (counts before and after).
-5. **Drive the browser last**, for controller, route, view or JS changes: log in as a non-admin
-   persona, navigate, submit, reload, read the values back; screenshot visual changes. Rendering
-   catches missing lang keys and deleted route names that unit tests miss.
+5. **Drive the browser last**, for controller, route, view or JS changes: repeat the "before" run
+   below, then log in as a non-admin persona, navigate, submit, reload, read the values back;
+   screenshot visual changes. Rendering catches missing lang keys and deleted route names that unit
+   tests miss.
 
 Then add a regression test for whatever the browser found, asserting the rendered markup rather than
 component state. Ask before running the full suite.
@@ -32,6 +34,19 @@ component state. Ask before running the full suite.
 Green isn't proof: check skip and assertion counts (zero-assertion passes and live-data skips both
 look green). Compare failures with a baseline by error signature, not by totals. Re-run any suite
 that ran across an infrastructure outage. Verify a deploy separately from verifying behaviour.
+
+## Browser before and after
+Any issue that shows on a screen gets two browser runs. The first proves the bug is the reported one;
+the second proves it is gone.
+- **Before the fix:** on local, follow the reporter's steps and record the URL, the account, the data
+  used and the exact wrong result (message, value or screenshot). Put it in the plan.
+- **After the fix:** the same steps, account and data, then the non-admin run from the ladder. Report
+  the two results side by side.
+- If showing the bug means saving or uploading something, wait for go, then do the "before" run on
+  local just before the first edit. Note the highest ids first and delete only the rows it made.
+- If the browser doesn't show the bug, say so and stop: it may be prod data, a role or a stale deploy.
+- Nothing on a screen (a command, a job, a migration): say the runs don't apply and show the same
+  command's output before and after instead.
 
 ## Tests
 - Pest or PHPUnit — whatever the repo uses. New projects: Pest, feature tests first.

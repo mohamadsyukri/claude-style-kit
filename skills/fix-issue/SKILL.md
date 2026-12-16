@@ -37,6 +37,11 @@ do its job rather than pushing on.
 Stop and report instead of moving on when stage 1 says the issue is out of the project's scope,
 stage 2 can't reproduce it, or stage 3 has only suspected causes to design for.
 
+## Browser, before — you, not an agent
+When the issue shows on a screen, drive the browser yourself after stage 2 and before Gate A: the
+"before" run in the coding-style skill's build-and-verify.md. Its result goes in the Gate A report. If
+it has to save data, say so there and run it after go, before stage 4.
+
 ## Gate A — wait for go
 Report in five parts — What's the problem / What causes it / What we found / Proposed solution
 (options, recommendation, footprint) / What happens after (the test plan) — then stop. Run stage 4
@@ -50,6 +55,10 @@ If any verdict is BLOCK, CHANGES REQUIRED or FAIL, send those findings back to `
 5–7. Two findings rounds at most; after that, stop and report what still fails. If the fixer says
 the fix needs more than the approved footprint, or the tester returns BLOCKED, stop and ask the user.
 
+## Browser, after — you, not an agent
+Once 5–7 pass, repeat the "before" run with the same steps, account and data. If the bug is still
+there, that is a finding: send it back to `fixer` like any other, within the same two rounds.
+
 ## Stage 8, then you stage
 When `release-gate` says Ready? YES, stage exactly the paths it lists with
 `git add -- <path> …` (never `git add .` or `-A`), then show `git diff --cached --stat` and its
@@ -60,5 +69,5 @@ Stop there. Commit only when the user says commit, and push only when they say p
 approvals. Follow the project's CLAUDE.md for branch and push flow.
 
 ## Final report
-Five parts, with evidence: the stages run, how many findings rounds, the test output, and what was
-not verified (for example, the page not driven in a browser).
+Five parts, with evidence: the stages run, how many findings rounds, the test output, the browser
+result before and after, and what was not verified.

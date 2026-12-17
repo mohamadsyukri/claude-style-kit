@@ -53,6 +53,14 @@
   activity log, so the audit table is the trail.
 - Changes to published figures or existing prod rows need the data owner's sign-off — propose them,
   don't apply them.
+- A data fix that depends on new code waits for that code to be live: confirm the deployed file holds the
+  change (grep it on the server) before refilling, or the refill writes the old rule again.
+- Before a manual run on prod, check the scheduler for jobs touching the same data and finish well before
+  them; otherwise schedule the run after they have finished.
+- Rows that came from a retired import cannot be pulled back: back them up to a dated table first, check
+  its count against the live rows, and give the exact restore with the steps.
+- A "no change" result right after a deploy can mean an earlier run already applied it: check the rows'
+  timestamps before running anything again.
 - Never change live data through the app server (kubectl exec, tinker).
 - Answer data-shape questions (null rates, distributions) from a verified prod copy and schema
   questions from dev. Never import a prod dump over the working DB — use a side schema.

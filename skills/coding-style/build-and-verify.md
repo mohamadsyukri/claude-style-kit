@@ -48,6 +48,18 @@ the second proves it is gone.
 - Nothing on a screen (a command, a job, a migration): say the runs don't apply and show the same
   command's output before and after instead.
 
+## End every browser run: close it, never loop
+- **Close it when the run finishes**, pass or fail, without asking: the page and browser, the live
+  view tab, and any viewer, server, proxy or tunnel started for it. Close in a `finally`, then check
+  that no process or port is left. Stop only what this session started, by process id; report
+  another session's leftovers instead of killing them.
+- **One script per run.** Put all the steps in one script with a timeout on each step and on the
+  whole run, and print a short pass/fail line per step. No page dumps or full logs in the output;
+  screenshot only a failure or the final visual result.
+- **Never loop.** No open-ended retries or repeated polling. If the same step fails twice, close the
+  browser, stop and report what was seen. Run again only after something changed (a fix, the data or
+  the script), and don't repeat a run that already passed.
+
 ## Tests
 - Pest or PHPUnit — whatever the repo uses. New projects: Pest, feature tests first.
 - Name tests as behaviour in domain words: `it('moves the application from Draf to Lulus')`.

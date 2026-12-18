@@ -16,6 +16,9 @@ writing a migration, seeder or test, or writing a commit message.
   files, the covering test file, the e2e spec, and driving the browser again last, with the same
   steps → stage and stop → on my word: commit → pull `origin <base>` → push → merge if the repo's
   flow does it. Detail: the coding-style skill's build-and-verify.md and git-and-commits.md.
+- **Close every browser test when it finishes, and never let it loop.** Pass or fail, shut down the
+  browser, live view and servers this session started, without asking. The same step failing twice
+  means stop and report, not retry. Detail: build-and-verify.md, "End every browser run".
 - **Explain findings in 5 parts:** What's the problem / What causes it / What we found / Proposed
   solution / What happens after. Evidence (file:line, SQL) goes inside the sections, not first. Two
   issues → run the format twice. Reviews: "must change" vs "verified clean — don't re-derive".

@@ -69,4 +69,10 @@ Multi-agent Workflows still need me to say "use a workflow" or "ultracode".
 - At the start, check memory for the task's module, files or issue before re-investigating.
 - After long work, leave a handover memory: current state, what's staged, ordered next steps.
 - When I set a new style rule, add it to ~/claude-style-kit (and say so), not only to project memory.
-- Suggest a new session when I switch to an unrelated task.
+- **One issue per session.** A session takes one issue from finding it to commit and push. When another issue turns up
+  or I raise one mid-session, note it in the handover memory, give me a one-line starter prompt for a new session, and
+  don't start it here unless I say to. Same for an unrelated task.
+  - **A batch in one go:** triage it here, read-only, then one starter prompt per issue. This session
+    keeps the batch status list, updated from memory and git.
+  - **Sessions on one checkout run one after another** unless their files don't overlap: they share the
+    branch, so one session's push can carry another's commits.

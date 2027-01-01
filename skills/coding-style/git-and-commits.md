@@ -3,10 +3,9 @@
 ## What you may do
 - Read-only git freely: `status`, `diff`, `log`, `fetch` to compare. Stage explicit paths when the
   work is done. Everything else — commit, push, pull, merge, rebase, reset, stash drop, force — only
-  when I ask in that message. Commit and push are separate approvals, and approval to push my branch
-  doesn't cover merging into a release branch. The one built-in exception: a commit or push I ask
-  for includes the base-branch pull and the repo's own merge flow in "Sync before commit and push"
-  below.
+  when I ask in that message. Commit, push and merge are separate approvals, and approval to push my
+  branch doesn't cover merging. The built-in exception: a commit or push I ask for includes the
+  base-branch pull, the PR and the repo's own push flow in "Sync before commit and push" below.
 - If you committed without asking, offer `git reset --soft HEAD~1`.
 
 ## Before staging
@@ -65,21 +64,46 @@ When in doubt, read my own recent commits (`git log --author=<me> -n 20`), not t
 - Never rewrite published history or restyle teammates' commits.
 - Before a push, list what rides along (`git rev-list --left-right --count HEAD...origin/<base>`)
   and check every file is in scope. Run the full suite before merging into a release branch.
-- If the repo has a push script or PR flow, its CLAUDE.md says how — use that.
+- The repo's CLAUDE.md `## Pipeline` block (template in project-claude-template.md) names the base
+  branch, the push command, the PR method and whether merging is allowed — use that. No block: use
+  the push, PR and merge flow the repo's CLAUDE.md states (warn first if its push script merges);
+  if it states none, ask for the base branch before pulling, and treat merge as not allowed.
 
 ## Sync before commit and push
-Routine for every commit or push I ask for, so the merge into `<base>` (the branch my personal
-branch merges into — `dev` in MyProjek, else usually `main`) stays conflict-free:
-1. **Commit:** commit the staged work, then `git fetch origin <base>` and
-   `git pull --no-rebase origin <base>`. The pull comes *after* the commit: git refuses a merge
-   while anything is staged (even an unrelated file), and finished work is handed over staged. If
-   the pull brought in commits, re-run the affected tests and say so.
-2. **Push:** if `origin/<base>` moved since that pull, pull again. List what rides along
-   (`git rev-list --left-right --count HEAD...origin/<base>`), then push the repo's way.
-3. **Merge:** if the repo's push flow merges into `<base>` for you (a push script or auto-PR named
-   in its CLAUDE.md), that runs as part of the push. If not, stop after the push and say a PR is
-   needed. Never promote past `<base>` (staging, training, prod) unless I ask.
-4. **Refused or conflicted:** if git refuses (local edits in files the pull changes) or a conflict
+Routine for every commit, push or merge I ask for, so the merge into `<base>` (the Pipeline
+block's base branch — `dev` in MyProjek, else usually `main`) stays conflict-free:
+1. **Commit:** first the branch guard — `git branch --show-current` must be the block's Work
+   branch, never `<base>`, main, master, dev or a release branch; else stop. Commit the staged
+   work, print `git rev-parse HEAD` and keep the literal hash (shell variables don't survive
+   between tool calls: an empty `$pre` makes `..HEAD` count 0 and hides the incoming commits).
+   Then `git fetch origin <base>` and `git pull --no-rebase origin <base>`. The pull comes *after*
+   the commit: git refuses a merge while anything is staged (even an unrelated file), and finished
+   work is handed over staged. If `git rev-list --count <hash>..HEAD` is above 0, the pull brought
+   in commits: re-run the covering test files (the block's Tests command) and the e2e spec if one
+   covers the change, and quote the counts. A red re-run means stop and report, not fix.
+2. **Push:** the same branch guard. `git fetch origin <base>` (the count below reads only local
+   refs), then if `git rev-list --count HEAD..origin/<base>` is above 0, `<base>` moved since that
+   pull: pull again, with a fresh literal hash and the same re-test rule. List what rides along
+   (`git log --oneline origin/<base>..HEAD`, `git diff --stat origin/<base>...HEAD`) and check every
+   file against the block's Scope. Then push my own branch the block's way
+   (`git push origin <branch>` or its push script).
+3. **PR:** part of the push. With `gh`, reuse the branch's PR if
+   `gh pr view --json number,state,url` shows it OPEN (the push updated it); else
+   `gh pr create --base <base> --head <branch> --title <subject> --body-file <file>`, the body
+   taken from the commit body (several commits: one line each). If the push script opens the PR,
+   report what it did; if there is no PR method, say a PR is needed.
+4. **Merge:** only when the block allows it, and only on my word. Check
+   `gh pr view <n> --json state,mergeable,mergeStateStatus,headRefOid` and `gh pr checks <n>`
+   first. Stop unless state is OPEN, mergeable is MERGEABLE and every check passed; pending checks
+   or none reported (gh exits non-zero) mean stop and say which. Before merging into a release
+   branch, the full-suite rule in "Branches and syncing" applies. Then
+   `gh pr merge <n> --merge --match-head-commit <headRefOid>` — a merge commit, no squash or
+   rebase, no `--auto`, no `--delete-branch` (the personal branch is reused). If gh enables
+   auto-merge instead of merging (a merge queue), report that rather than "merged". A push script
+   that merges does it at step 2: say so before running it. Never promote past `<base>` (staging,
+   training, prod) unless I ask.
+5. **Refused or conflicted:** if git refuses (local edits in files the pull changes) or a conflict
    appears, stop, list the files and propose a resolution, then wait. Never stash, rebase,
    `checkout --ours/--theirs` or resolve on my behalf.
-5. Only the main session pulls; subagents never do. No pull outside this routine.
+6. Only the main session pulls, pushes or opens and merges PRs; subagents never do. No pull
+   outside this routine.

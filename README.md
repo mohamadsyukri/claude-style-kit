@@ -18,7 +18,7 @@ on the next session — no reinstall.
 ## My workflow
 
 Every issue goes through the same routine. Claude stops twice: before the fix (wait for go) and
-before every git write (commit and push are separate approvals).
+before every git write (commit, push and merge are separate approvals).
 
 | Step | What happens | Rule lives in |
 |---|---|---|
@@ -29,12 +29,13 @@ before every git write (commit and push are separate approvals).
 | 5. Test | Pint on the touched files → the covering test file → the e2e spec → repeat the same browser run last. | `skills/coding-style/build-and-verify.md` |
 | 6. Hand over | Stage explicit paths, show the diff and the proposed commit message, stop. | `skills/coding-style/git-and-commits.md` |
 | 7. Commit | **On my word.** Commit, then `git pull --no-rebase origin <base>` (`dev` or `main`); re-test if new commits came in. | `skills/coding-style/git-and-commits.md` |
-| 8. Push and merge | **On my word.** Push the repo's way; the merge into `<base>` happens only when the repo's flow does it (a push script or auto-PR). | `skills/coding-style/git-and-commits.md` |
+| 8. Push and merge | **On my word.** Push my own branch the repo's way and open the PR. Merge is a separate word, and only where the project's `## Pipeline` block allows it (or its push script merges). | `skills/coding-style/git-and-commits.md` |
 
 The pull comes after the commit, not before: git refuses to merge while anything is staged, and
 step 6 leaves the work staged.
 
-`/fix-issue <issue>` runs steps 1–6 through eight subagents and stops at the same two waits.
+`/fix-issue <issue>` runs steps 1–6 through eight subagents and stops at the same two waits; its
+ship stage then runs steps 7–8 in the main session, one word at a time.
 
 ## Install on a new machine
 

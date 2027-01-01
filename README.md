@@ -7,6 +7,7 @@ starts with it. Project-specific knowledge stays in each project's own `CLAUDE.m
 |---|---|---|---|
 | Core rules | `core/CLAUDE.md` | an `@import` line in `~/.claude/CLAUDE.md` | every session |
 | Coding style | `skills/coding-style/` | symlink `~/.claude/skills/coding-style` | when coding |
+| Refactor routine | `skills/refactor/` (+ one traps file per stack) | symlink `~/.claude/skills/refactor` | when refactoring |
 | House rules | `hooks/superpowers-house-rules.md` | symlink in `~/.claude/hooks/`, injected at session start | every session |
 | No AI attribution | `hooks/block-ai-attribution.sh` + `attribution` setting | symlink + `~/.claude/settings.json` | every commit/PR |
 | Superpowers skills | cloned from `obra/superpowers` (pinned) | symlinks in `~/.claude/skills/` | when relevant |

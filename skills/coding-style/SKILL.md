@@ -16,6 +16,7 @@ The always-on rules (English, plan first, no auto-commit, no destructive DB comm
 | write a migration or seeder, or touch data (local or live) | [database.md](database.md) |
 | write or run tests; prove something works | [build-and-verify.md](build-and-verify.md) |
 | stage, write a commit message, push, sync a branch | [git-and-commits.md](git-and-commits.md) |
+| refactor — move, extract, rename, split, delete dead code | the `refactor` skill (`~/.claude/skills/refactor`) |
 | hit a docker / WSL / Xdebug / tooling oddity | [traps.md](traps.md) |
 | start a new project | [project-claude-template.md](project-claude-template.md) |
 
